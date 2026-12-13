@@ -20,7 +20,9 @@ Hands-on Apache Spark performance tuning lab demonstrating how `spark.sql.shuffl
 | `8` | `8` | ~638 MiB (5.0 GiB total) | `14.8 GiB` total (`1.8 GiB` median/task) | `3.5 GiB` total (`~442 MiB` median/task) | ~1.1 min |
 | `16` | `16` | ~319 MiB (5.0 GiB total) | `0 B` | `0 B` | ~19–25 s |
 
-![Spark UI Spill vs No Spill Comparison](assets/spill-vs-no-spill.png)
+![Spark UI Spill vs No Spill Comparison]
+<img width="6144" height="3456" alt="1000364474" src="https://github.com/user-attachments/assets/8f3cec6c-4c6b-452e-8ab2-a3999f71267c" />
+
 
 ## Key Takeaway
 Adaptive Query Execution (AQE) can coalesce small post-shuffle partitions, but it does not prevent an oversized partition from spilling when a task's sort or aggregation buffer exceeds execution memory. Sizing `spark.sql.shuffle.partitions` to match data volume and available memory per task keeps tasks from spilling and speeds up execution—and in production workloads, tuning may require fewer or more than the default `200` partitions depending on the workload.
